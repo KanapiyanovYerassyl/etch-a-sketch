@@ -1,0 +1,70 @@
+body {
+    background-color: #102a43;
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    flex-basis: 20%;
+}
+
+.container {
+    display: flex;
+    flex-basis: 80%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    gap: 20px;
+}
+
+#settings {
+    background-color: cadetblue;
+    border-radius: 8px;
+    height: 500px;
+    width: 250px;
+    margin-left: 50px;
+    flex-basis: 30%;
+}
+
+#sketch-screen {
+    flex-basis:0 1 auto;
+    display:flex; 
+    flex-direction: row;
+    justify-content: space-around;
+    width:600px;
+    height:600px;
+    margin-right: 50px;
+}
+
+#sketch-screen>div{
+    height: auto;
+    width: auto;
+    flex-wrap: wrap;
+    flex: 1 0 auto;
+    display:flex;
+    flex-direction: column;
+}
+
+#sketch-screen>div>*{
+    flex:1;
+    height: auto;
+    width: auto;
+}
+
