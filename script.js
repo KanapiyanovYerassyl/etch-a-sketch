@@ -1,6 +1,11 @@
 const mainGrid = document.querySelector("#sketch-screen");
+const sizeSlider = document.querySelector("#sizeSlider");
+const sizeValue = document.querySelector("#sizeValue");
+let isDrawing = false;
 
-function createGrid(rows,columns){
+function createGrid(value){
+    let rows=value;
+    let columns=value;
     for (let i = 0; i < rows;i++){
         let column = document.createElement('div');
         column.classList.add("column")
@@ -14,11 +19,36 @@ function createGrid(rows,columns){
         mainGrid.appendChild(column);
     }
 }
+createGrid(16);
+
+sizeSlider.addEventListener("change", function(){
+    while(mainGrid.firstChild){
+        mainGrid.removeChild(mainGrid.firstChild);
+    };
+
+    sizeValue.textContent = this.value + " x " + this.value;
+    createGrid(this.value);
+}) 
+
+
+mainGrid.addEventListener("mousedown",function(event){
+    if (event.button === 0){    
+        isDrawing = true;
+    }
+})
+
+mainGrid.addEventListener("mouseup", function(event){
+    isDrawing = false;
+})
+
+mainGrid.addEventListener("mouseover", function(event){
+    if (isDrawing && event.target.classList.contains("row")) {
+        event.target.style.backgroundColor = 
+            `rgb(${Math.floor(Math.random()*256)},
+                 ${Math.floor(Math.random()*256)},
+                 ${Math.floor(Math.random()*256)})`;
+    }
+});
 
 
 
-
-let a = 20;
-let b = 20;
-
-createGrid(a,b);
